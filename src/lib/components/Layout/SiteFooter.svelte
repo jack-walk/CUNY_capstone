@@ -15,7 +15,7 @@ Designed to keep existing project color/typography tokens.
     email = 'jack.walker73@journalism.cuny.edu',
     websiteHref = 'https://jackwalker.xyz',
     websiteLabel = 'jackwalker.xyz',
-    photoSrc = '/photos/jack.jpeg',
+    photoSrc = '/photos/jack-1.jpeg',
     photoAlt = 'Jack Walker',
   } = $props();
 

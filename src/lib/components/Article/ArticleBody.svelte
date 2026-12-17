@@ -26,6 +26,8 @@ USAGE EXAMPLE:
 
   /* Mobile-first: smaller text */
   .article-body {
+    width: min(100% - (var(--spacing-md) * 2), 65ch);
+    margin: 0 auto;
     font-family: var(--font-sans);
     font-size: 1.1rem;
     line-height: var(--leading-relaxed);
@@ -62,8 +64,8 @@ USAGE EXAMPLE:
 
   .article-body :global(a:hover),
   .article-body :global(a:focus-visible) {
-    color: inherit;
-    text-decoration-color: #478bb8;
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
   }
 
   /* Subheadings within article */
@@ -85,17 +87,23 @@ USAGE EXAMPLE:
     color: var(--color-dark);
   }
 
-  /* Section headers that match body text, but bold and left-aligned */
-  .article-body :global(.section-header) {
+  /* Section headers: body text styling, bold, with extra spacing */
+  .article-body :global(.section-header),
+  .article-body :global(h3.section-header),
+  .article-body :global(h4.section-header) {
     font-family: var(--font-sans);
     font-size: 1em;
     font-weight: var(--font-weight-bold);
     line-height: inherit;
     text-align: left;
     text-align-last: left;
-    margin-top: var(--spacing-lg);
-    margin-bottom: var(--spacing-xs);
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
     color: var(--color-text);
+  }
+
+  .article-body :global(h3.section-header) {
+    font-size: 1.15em;
   }
 
   /* Block quotes - NYCity style with blue left border */

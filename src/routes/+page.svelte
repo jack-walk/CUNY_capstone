@@ -1,477 +1,734 @@
 <script>
   import ArticleBody from '$lib/components/Article/ArticleBody.svelte';
-  import AudioPlayer from '$lib/components/Media/AudioPlayer.svelte';
-  import Image from '$lib/components/Media/Image.svelte';
-  import DetailDropdown from '$lib/components/Portfolio/DetailDropdown.svelte';
-  import NarrativeRail from '$lib/components/Portfolio/NarrativeRail.svelte';
-  import StoryHeader from '$lib/components/Portfolio/StoryHeader.svelte';
-  import VerticalVideoStack from '$lib/components/Portfolio/VerticalVideoStack.svelte';
-  import WorkSamplesGrid from '$lib/components/Portfolio/WorkSamplesGrid.svelte';
+  import FreeHeader from '$lib/components/Article/FreeHeader.svelte';
+  import PageBreak from '$lib/components/Article/PageBreak.svelte';
+  import QuoteBlock from '$lib/components/Article/QuoteBlock.svelte';
+  import QuoteBlockNoPhoto from '$lib/components/Article/QuoteBlockNoPhoto.svelte';
+  import InlineImage from '$lib/components/Article/InlineImage.svelte';
+  import MethodologyButton from '$lib/components/Article/MethodologyButton.svelte';
+  import CreditsButton from '$lib/components/Article/CreditsButton.svelte';
 
-  const sampleCards = [
-    {
-      outlet: 'The Advocate',
-      title: "Men's knitting groups are helping male crafters fit in",
-      href: 'https://www.advocate.com/news/culture/mens-knitting-groups-nyc',
-    },
-    {
-      outlet: 'The Advocate',
-      title: 'These Wikipedia editors are fighting to preserve queer history',
-      href: 'https://www.advocate.com/news/culture/lgbtq-wikipedia-editor-conference-montreal',
-    },
-    {
-      outlet: 'The Advocate',
-      title: 'New York City giving HIV care supplies straight to communities',
-      href: 'https://www.advocate.com/health/hiv/nyc-world-aids-day-initiatives',
-    },
-    {
-      outlet: 'The Advocate',
-      title: 'Interview archive tells the story of New York AIDS activism',
-      href: 'https://www.advocate.com/news/culture/act-up-oral-history-project',
-    },
-  ];
+  let showPanel = $state(''); // 'methodology', 'credits', 'author', or ''
+  let methodologyRef = $state(null);
+  let creditsRef = $state(null);
+  let authorRef = $state(null);
+
+  const toggleMethodology = () => {
+    if (showPanel === 'methodology') {
+      // Closing: hide immediately, then scroll up smoothly
+      showPanel = '';
+      setTimeout(() => {
+        const pageFooter = document.querySelector('.page-footer');
+        pageFooter?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 0);
+    } else {
+      // Opening: show first, then scroll down
+      showPanel = 'methodology';
+      setTimeout(() => methodologyRef?.scrollIntoView({ behavior: 'smooth' }), 50);
+    }
+  };
+
+  const toggleCredits = () => {
+    if (showPanel === 'credits') {
+      // Closing: hide immediately, then scroll up smoothly
+      showPanel = '';
+      setTimeout(() => {
+        const pageFooter = document.querySelector('.page-footer');
+        pageFooter?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 0);
+    } else {
+      // Opening: show first, then scroll down
+      showPanel = 'credits';
+      setTimeout(() => creditsRef?.scrollIntoView({ behavior: 'smooth' }), 50);
+    }
+  };
+
+  const toggleAboutAuthor = () => {
+    if (showPanel === 'author') {
+      // Closing: hide immediately, then scroll up smoothly
+      showPanel = '';
+      setTimeout(() => {
+        const pageFooter = document.querySelector('.page-footer');
+        pageFooter?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 0);
+    } else {
+      // Opening: show first, then scroll down
+      showPanel = 'author';
+      setTimeout(() => authorRef?.scrollIntoView({ behavior: 'smooth' }), 50);
+    }
+  };
+
+  // Initialize Datawrapper chart message listener
+  if (typeof window !== 'undefined') {
+    (function () {
+      function e() {
+        window.addEventListener(`message`, function (e) {
+          if (e.data[`datawrapper-height`] !== void 0) {
+            var t = document.querySelectorAll(`iframe`);
+            for (var n in e.data[`datawrapper-height`])
+              for (var r = 0, i; (i = t[r]); r++)
+                if (i.contentWindow === e.source) {
+                  var a = e.data[`datawrapper-height`][n] + `px`;
+                  i.style.height = a;
+                }
+          }
+        });
+      }
+      e();
+    })();
+  }
 </script>
 
 <svelte:head>
-  <title>Audio Files Portfolio | Jack Walker</title>
+  <title>Captions Closed</title>
   <meta
     name="description"
-    content="A portfolio of my coursework in Audio Files, the upper-level audio course at the CUNY Craig Newmark Graduate School of Journalism."
+    content="Jack Walker's capstone project for the CUNY Craig Newmark Graduate School of Journalism."
   />
 </svelte:head>
 
-<StoryHeader
-  headline="Jack Walker vs. Audio Files"
-  accentText="Audio Files"
-  subheadline="Reporting. Producing. Hosting. Mingling. I really did it all."
-  byline="By <strong><a href='https://jackwalker.xyz'>Jack Walker</a></strong> | December 13, 2026"
-  imageSrc="/photos/jack-filter-crop.jpg"
-  imageAlt="Two people in a radio studio smile at the camera."
-  imageCredit="Irene Adeline Milanez"
+<FreeHeader
+  imageSrc="/photos/dickie-1.jpeg"
+  imageAlt="On a city street, person waits in line at the ticket counter outside of a movie theater."
+  imageCaption="Dickie Hearts waits in line at the IFC Center, a movie theater in the West Village."
+  imageCredit="(Photo by Jack Walker)"
+  subtitle="The city’s three biggest theater chains showed only two-thirds of the captioned screenings legally required of them between Nov. 20 and Dec. 11."
 />
 
-<NarrativeRail align="wide" compact={true}>
-  <ArticleBody>
-    <p>
-      For the past four months, I’ve capped off my graduate studies as a student
-      staff member on the radio news magazine <a
-        href="https://www.audiofilespodcast.com/">Audio Files</a
-      >. The show is part of Audio News Magazine, the uppermost course on the
-      <a
-        href="https://www.journalism.cuny.edu/future-students/academic-programs/specialties/audio-journalism/"
-        >audio journalism track</a
-      > at the Craig Newmark Graduate School of Journalism at CUNY.
-    </p>
+<ArticleBody>
+  <p class="article-byline">
+    By <strong><a href="https://jackwalker.xyz">Jack Walker</a></strong> | Dec. 21,
+    2026
+  </p>
 
-    <p>
-      Taking part in the class has meant supporting the show’s operations on a
-      weekly basis. I’ve reported five news stories; produced two episodes;
-      coordinated a pair of on-air interviews; created seven <a
-        href="https://www.instagram.com/audiofiles/">social media posts</a
-      >; helped report one vox pop segment; operated our studio cameras whenever I 
-      can; and hosted one episode of the show myself.
-    </p>
+  <p>
+    Dickie Hearts thinks of movie theaters fondly: concession stands, plush
+    seats, and the buzz of a blockbuster. But, as a Deaf man, his moviegoing
+    experience is rarely so picturesque. Hearts typically picks from a shorter
+    list of films where captions appear on screen. Even then, he worries he
+    might need to remind the staff to turn the caption setting on.
+  </p>
 
-    <p>
-      Want to learn more about my work this semester? Here’s a rundown of the
-      segments and production work I contributed to each of our six episodes.
-    </p>
-  </ArticleBody>
-</NarrativeRail>
+  <p>
+    "It can take such mental preparation in case they say no, which is what I'm
+    so used to my whole life as a Deaf man," said Hearts, an actor and college
+    instructor living in the West Village by way of Queens. "I want to be in
+    that communal movie theater experience. I feel excluded."
+  </p>
 
-<section class="week-section">
-  <div class="show-heading">
-    <h3 class="section-header">Episode 1</h3>
-  </div>
-  <AudioPlayer
-    src="/audio/home care workers.m4a"
-    title="New York home care workers urge council to ban 24-hour shifts"
-    imageSrc="/photos/home-care 2.JPG"
-    imageAlt="Home care scene."
-    imageCredit="Jack Walker"
+  <p>
+    Five years ago, the New York City Council moved to address concerns like
+    these. The council adopted a law that requires theaters to provide captions
+    on screen for about one-fourth of their screenings. But an investigation
+    from the Craig Newmark Graduate School of Journalism at CUNY has found that
+    the city's three biggest theater companies regularly fall short of the
+    requirement.
+  </p>
+
+  <p>
+    For three weeks, we monitored showtime data across all 27 movie theaters
+    that Alamo Drafthouse, AMC Theatres and Regal Cinemas operate in New York
+    City. Each theater held some captioned screenings, but not enough to meet
+    the standards of the law. While the city can fine theaters for
+    noncompliance, it has done so just a handful of times, allowing violations
+    to continue without consequence.
+  </p>
+
+  <PageBreak />
+
+  <InlineImage
+    src="/photos/amc-1.jpeg"
+    alt="Inside an AMC theater"
+    caption="The interior of AMC Empire 25, located near Times Square."
+    credit="(Photo by Jack Walker)"
   />
-  <DetailDropdown label="Role" heading="Reporter">
-    <ArticleBody>
-      <p>
-        The start of Audio Files was tricky for me because it coincided with the
-        end of
-        <a href="https://jack-walk.github.io/CUNY_reuters-internship/"
-          >my summer internship at Reuters</a
-        >. I started small, taking as my first assignment a daybook story, or a
-        shorter segment focused on event coverage.
-      </p>
 
-      <p>
-        I journeyed to New York City Hall to attend a rally held by home care
-        workers and their advocates. The group was calling upon the New York
-        City Council and its speaker, Julie Menin, to ban agencies from
-        assigning home care workers on 24-hour shifts. The worker I
-        interviewed for the piece described these shifts as grueling and
-        disruptive to daily life, but the city council has stalled on taking
-        action against the practice.
-      </p>
+  <PageBreak />
 
-      <p>
-        There was a learning curve to recording field sounds and thinking like
-        an audio journalist again. I think this shows in the piece, because it’s
-        not as sound rich as it could be. In all, this was probably my least
-        favorite piece of the semester. Still, it was quite cool to dive back
-        into audio reporting and air my piece, making me excited for the weeks
-        ahead.
-      </p>
+  <h3 class="section-header">The case for captions</h3>
 
-      <p>
-        (<b>P.S.</b> During our live show, I served as a camera operator! and recorded
-        our hosts conducting two-way interviews. Then I made three videos for social
-        using the video I shot!)
-      </p>
-    </ArticleBody>
-  </DetailDropdown>
-</section>
+  <p>
+    Open captioning is a term that describes the subtitles and descriptions of
+    sound and music that appear at the bottom of screens during movies. When
+    film distributors send movie files to theaters, the industry standard is to
+    provide caption files at no extra cost. "They just click a button. It's not
+    a hardship," Helen Rosenthal, the former city council member who sponsored
+    the law, said in reference to theaters showing captions. "I don't see the
+    downside."
+  </p>
 
-<section class="week-section">
-  <div class="show-heading">
-    <h3 class="section-header">Episode 2</h3>
-  </div>
-  <AudioPlayer
-    title="Parents of New York trans kids left in the dark after hospital policy changes"
-    src="/audio/gender-affirming-care.m4a"
-    imageSrc="/photos/care-rally 2.JPG"
-    imageAlt="A care rally in progress."
-    imageCredit="Jack Walker"
+  <p>
+    For this investigation, we spoke with eight Deaf and hard of hearing New
+    Yorkers in both English and American Sign Language. All eight agreed they
+    prefer to watch movies when captions appear on screen. Several described
+    other types of adaptive technology — like small screens that mount in
+    cupholders and caption-enabled glasses — as onerous and distracting. Plus,
+    the availability of this tech depends on staff members remembering to keep
+    devices charged and clean.
+  </p>
+
+  <p>
+    "Open captioning just makes the experience of going to the movies a lot
+    easier," said Delia Preston, a Deaf museum worker who lives in Prospect
+    Lefferts Garden. "I get to just go to the movies without prior planning."
+  </p>
+</ArticleBody>
+
+<PageBreak />
+
+<QuoteBlock
+  quote="I just want to experience the same thing that hearing people experience. Captions are a way to ensure that I’m on the same page as everyone else."
+  attribution="— Delia Preston, a Deaf museum worker who lives in Prospect Lefferts Garden."
+  imageSrc="/photos/delia-1.jpeg"
+  imageAlt="A person stands in a city street."
+  imageAlign="left"
+/>
+
+<PageBreak />
+
+
+<QuoteBlock
+  quote="You don't have to strain to try to hear. You can hear what you hear, but then you also have it written in front of you. It just makes it so relaxing."
+  attribution="— Vivian Oliver, a retired social worker living in Midtown who has hearing loss."
+  imageSrc="/photos/vivian-1.jpeg"
+  imageAlt="Two women, one older and one younger, sit on a couch and flip through a book."
+  imageAlign="right"
+/>
+
+<PageBreak />
+
+<ArticleBody>
+  <p>
+    The city's open caption law took effect in May 2022. For a film shown four
+    times in a week, the law requires at least 25% of screenings to feature open
+    captions. For all other screenings, theaters still must provide some form of
+    caption technology under the Americans with Disabilities Act. Theaters
+    aren't required to show more than four captions screenings of a single title
+    each week. Films distributed without caption files are exempt, and so are
+    theaters with fewer than 10 screenings per week.
+  </p>
+
+  <p>
+    But the law also requires captioned screenings to be held at different times
+    of day, and advertised clearly on theater websites. The push for the law
+    came after disability advocates won a 2010 federal lawsuit requiring movie
+    theaters to provide caption services. The victory inspired a group of local
+    advocates like Jerry Bergman, an Upper West Side resident and member of the
+    Hearing Loss Association of America, to push for those captions to
+    specifically appear on screen. They contacted Rosenthal, got the legislation
+    drafted, and called for its passage.
+  </p>
+
+  <p>
+    The group was "delighted that we could find a showtime and see a movie the
+    way it was meant to be seen," Bergman said. "On the big screen, with
+    captions right there."
+  </p>
+</ArticleBody>
+
+<PageBreak />
+
+<QuoteBlockNoPhoto
+  quote="It's only to the benefit of theaters to have open captions, because it brings in a whole community of people who otherwise wouldn't be going to the movies."
+  attribution="— Margery Nathanson, a designer with cochlear implants living in Chelsea."
+/>
+
+<PageBreak />
+
+<ArticleBody>
+  <h3 class="section-header">Gaps in adherence</h3>
+
+  <p>
+    Even with a law on the books, getting captions on New York City movie
+    screens has come with hurdles. Theater companies previously voiced concern
+    that mandatory captions would reduce turnout from hearing customers, as Ryan
+    Kailath previously reported for Gothamist. Several theaters shirked the
+    policy in its initial years, spurring outcry from advocates, Kailath
+    reported. Despite this, Jeff Delauter with Film at Lincoln Center told
+    Gothamist that implementing the law was "surprisingly smooth" for theaters,
+    with little pushback from customers.
+  </p>
+
+  <p>
+    Representatives for Alamo, AMC and Regal did not return requests for comment
+    on this story regarding whether captions have impacted on their bottom line.
+    But problems still remain. Multiple residents interviewed for this story
+    said some showtimes advertised as open captioned online do not actually have
+    captions when they arrive at the theater. "You pay, buy the ticket, go
+    upstairs to the theater, and discover that they're not working and have to
+    come down and complain," said Jonathan Taylor, a member of the HLAA from the
+    Upper West Side. "That was not a good experience, and it would have been so
+    simple."
+  </p>
+</ArticleBody>
+
+<PageBreak />
+
+<QuoteBlock
+  quote="When I was a child, open captioned movies were few and far between. I remember going to see Jurassic Park, but no captions were available in 1993. I mostly watched the action [of the film]."
+  attribution="— Dr. Joseph Santini, superintendent of the New York School for the Deaf, who is Deaf."
+  imageSrc="/photos/joseph-1.jpeg"
+  imageAlt="A person seated at a desk smiles toward the camera."
+  imageAlign="right"
+/>
+
+<PageBreak />
+
+<QuoteBlock
+  quote="If a movie theater isn’t following the requirement to open caption screenings, I would feel very frustrated. That makes the movie watching experience inaccessible."
+  attribution="— Brian Mak, a hard of hearing museum worker from the Upper West Side."
+  imageSrc="/photos/brian-1.jpeg"
+  imageAlt="A person takes notes at a desk."
+  imageAlign="left"
+/>
+
+<PageBreak />
+
+<ArticleBody>
+  <p>
+    We monitored online showtime data every morning from Nov. 20 to Dec. 11, and
+    found that theaters run by Alamo, AMC and Regal regularly miss the mark on
+    open caption services. Together, the three chains only provide open captions
+    for about two in every three screenings the city law requires. Alamo fell
+    the shortest, providing just 51% of its required screenings. AMC and Regal
+    provided 69% and 68% of required screenings, respectively.
+  </p>
+
+  <p>
+    In our three-week span, the 27 theaters showed more than 25,000 film
+    screenings total. About 2,300, or 9%, of those films were shown with
+    captions. That number might seem high, but so is the number of Americans
+    with hearing loss. About 13% of Americans ages 12 and up have some amount of
+    hearing loss in both ears, according to the National Institutes of Health.
+  </p>
+  
+  <p>
+    The 27 theaters held 735 showings of Avengers: Doomsday on its opening day,
+    Dec. 17. Just 2 of those showings were open captioned. Similar trends held
+    true for other blockbusters, like The Hunger Games: Sunrise on the Reaping,
+    which had just 5 of 406 opening-day screenings open captioned, and Disney's
+    Hexed, which had just 9 of 158 open captioned. Theaters are not legally
+    required to provide captioned screenings on opening day, just within the
+    same week, but this trend makes it harder for Deaf and hard of hearing
+    residents to be part of the opening day rush.
+  </p>
+
+  <p>
+    These numbers are based on a Friday to Thursday film cycle, which mirrors
+    the days of the week when theaters normally swap their roster of films. But
+    the same trend was true no matter what day of the week came first in our
+    analysis: All three chains fell short.
+  </p>
+</ArticleBody>
+
+<!-- Datawrapper Chart -->
+<PageBreak />
+<div class="datawrapper-container">
+  <figure class="datawrapper-figure">
+    <iframe
+      title="New York theaters are falling short on captioned films"
+      aria-label="Bullet Bars"
+      id="datawrapper-chart-M4rkY"
+      src="https://datawrapper.dwcdn.net/M4rkY/1/"
+      scrolling="no"
+      frameborder="0"
+      style="width: 0; min-width: 100% !important; border: none;"
+      height="510"
+      data-external="1"
+    ></iframe>
+  </figure>
+</div>
+<PageBreak />
+
+<ArticleBody>
+  <h3 class="section-header">A city law, underenforced</h3>
+
+  <p>
+    The city can fine theaters that do not comply with the law, but rarely does
+    so. Under the law, the Department of Consumer and Worker Protection, or
+    DCWP, is eligible to charge violators for noncompliance. Theaters can then
+    settle with the department and agree to pay a fine, or argue their case
+    before the city's Office of Administrative Trials and Hearings, or OATH.
+    Alamo, AMC and Regal have never been fined by the city for noncompliance.
+  </p>
+
+  <p>
+    The DCWP has fined four theaters since 2022, according to a spokesperson:
+    H&K Cinema, Williamsburg Cinema, Kew Gardens Cinemas and Atrium Cinema. The
+    spokesperson did not specify when the fines were issued, or how much the
+    theaters were required to pay. All four of the theaters agreed to pay the
+    fines without OATH hearings, and no movie theater has yet sat for an OATH
+    hearing over the open caption law, according to Marisa Senigo, a
+    spokesperson for the agency.
+  </p>
+</ArticleBody>
+
+<PageBreak />
+
+<QuoteBlockNoPhoto
+  quote="Right now, it's just a system that's based on the cinema's side on doing the right thing. And on our trusting."
+  attribution="— Jerry Bergman, a hard of hearing resident of the Upper West Side and member of the Hearing Loss Association of America."
+/>
+
+<PageBreak />
+
+<ArticleBody>
+  <p>
+    Since 2022, the DCWP has also investigated but dropped charges against three
+    other theaters, and has one investigation against a theater still pending,
+    the spokesperson wrote in an email statement. When a theater is in
+    violation, the DCWP generally charges theaters for every individual title
+    they did not provide open captions for in that period. The department can
+    charge theaters $375 the first time they are found to be in violation, $450
+    the second time, and $500 for each subsequent time, per Title 20 of the
+    city's Administrative Code.
+  </p>
+
+  <p>
+    Theaters are required to maintain records that show their adherence to the
+    city's law for three years. But the law does not specify that the theaters
+    must provide these documents to any city agency for audits. Rosenthal, the
+    former city council member who sponsored the legislation, said the law
+    hinges upon residents reporting violations when they occur. A plain-language
+    version of the law posted to the Mayor's Office of Media and Entertainment
+    website tells residents to report violations of the law to the city's 311
+    service line.
+  </p>
+</ArticleBody>
+
+<PageBreak />
+
+<QuoteBlock
+  quote="I want to be in that communal movie theater experience. I feel excluded."
+  attribution="— Dickie Hearts, a Deaf actor and ASL instructor originally from Queens."
+  imageSrc="/photos/dickie-3.JPG"
+  imageAlt="A man standing outside of a movie theater holds up the ASL sign for 'I love you.'"
+  imageAlign="right"
+/>
+
+<PageBreak />
+
+<QuoteBlock
+  quote="Captions benefit everyone, even people with normal hearing. People understand more, they retain more, and people are used to it on the television now."
+  attribution="— Dr. Jonathan Taylor, a psychologist and musician from the Upper West Side who is hard of hearing."
+  imageSrc="/photos/jonathan-1.jpeg"
+  imageAlt="A man seated at his desk smiles."
+  imageAlign="left"
+/>
+
+<PageBreak />
+
+<ArticleBody>
+  <p>
+    But the city has only ever recorded 13 open caption-related 311 complaints,
+    according to its public 311 dataset. For Deaf and hard of hearing
+    moviegoers, it can already feel laborious to go to the movies. Having to
+    monitor theaters to ensure they are complying with the law feels like an
+    added onus, Bergman said. But because the city does not audit theaters for
+    their open caption records, the city law hinges upon residents raising
+    complaints, according to a representative for the New York City Council's
+    central staff.
+  </p>
+
+  <p>
+    To change enforcement of the law — like changing reporting requirements
+    around the records — the city council would generally hold an oversight
+    hearing, which would typically be sparked by a complaint from residents, the
+    city council representative said. "The situation underscores the reality
+    that people with disabilities, by and large, can't rely on laws to provide
+    the accommodations they need," Bergman said. "They have to be active and
+    vocal in asserting their rights under law."
+  </p>
+
+  <p>
+    Despite the gaps in adherence, improvements have been made. Dr. Joseph
+    Santini remembers growing up as a Deaf child in New York City back when no
+    theaters displayed any captions. It is a completely different story today,
+    he said. Santini, who is principal of the New York School for the Deaf in
+    Westchester County, said Deaf students today often get the chance to go to
+    movie theaters, and can more easily find captioned screenings to watch with
+    hearing family members or friends than when he was a child.
+  </p>
+</ArticleBody>
+
+<PageBreak />
+
+  <InlineImage
+  src="/photos/regal-1.jpeg"
+  alt="Regal Cinemas theater exterior"
+  caption="Regal Cinemas."
+  credit="Jack Walker/CUNY"
   />
-  <DetailDropdown label="Role" heading="Host and reporter">
-    <ArticleBody>
-      <VerticalVideoStack
-        src="/videos/birding.mp4"
-        poster="/videos/birding-poster.jpg"
-        title="A chat about birding"
-        caption="Talking about BIRDS!"
-        credit="Marianna Schultz"
-      />
+
+<PageBreak />
+
+<ArticleBody>
+  <p>
+    Advocates like Bergman and Taylor want to see the push for open captions
+    expanded, too. They have called upon state lawmakers to introduce a
+    statewide version of the bill. A pair of statewide bills were introduced in
+    the statehouse during the 2025-26 legislative session, but neither were ever
+    taken onto the floor for a vote.
+  </p>
+
+  <p>
+    New York Sen. Nathalia Fernandez, a Democrat representing Westchester County
+    and the Bronx, introduced the Senate version of the bill, and said she would
+    be interested in reintroducing a version of the bill in the new legislative
+    session beginning January 2027. But Fernandez said she does not have
+    specific plans to change enforcement of New York City's local law, and is
+    wary of imposing steeper fines or requirements on movie theaters themselves.
+    She said many theaters are financially struggling right now, and she does
+    not want to worsen the situation.
+  </p>
+
+  <p>
+    "I don't think enforcement should be crippling like with fines or anything
+    because we understand that our our movie theaters are really trying to
+    thrive," Fernandez said. "Let's look further at how we can assist movie
+    theaters in providing this service of captioned films." But Hearts, the
+    actor from Queens, said the ordeal of going to the movies as the law
+    currently stands can feel emotionally exhausting.
+  </p>
+
+  <p>
+    "Even if the app states that the film is open captioned, every single time I
+    go to the movies, I always ask if the open captioning is on," Hearts said.
+    "Maybe it's PTSD. But I have to double-check to make sure."
+  </p>
+</ArticleBody>
+
+<div class="page-footer">
+  <div class="button-group">
+    <MethodologyButton onClick={toggleMethodology} />
+    <CreditsButton onClick={toggleCredits} />
+    <button class="about-author-button" onclick={toggleAboutAuthor}>
+      About the author
+    </button>
+  </div>
+
+  {#if showPanel === 'methodology'}
+    <div class="footer-panel" bind:this={methodologyRef}>
+      <h3>Methodology</h3>
 
       <p>
-        The stakes were raised for Show 2. It was time for me to host! Alongside
-        the talented Olivia Sippel, I tested my hand at reading a script and
-        interviewing guests live in the studio. I also conducted a pair of two-way
-        interviews — one on upcoming New York midterm elections, and another on
-        the rise of birding as a hobby among young people.
+        <b>Header.</b>
       </p>
-
+      
+      <br>
       <p>
-        As a reporter, I submitted one of the best segments I worked on this semester 
-        regarding New York City’s narrowing network of gender-affirming care 
-        providers for transgender youth. As a part-time reporter for the LGBTQ+ news 
-        publication <a href="https://www.advocate.com/authors/jack-walker"><i>The 
-          Advocate</i></a>, I had been covering this topic all year, but telling this 
-          story through audio gave it a new kind of emotional weight. My 
-          coverage of two rallies outside of major hospital facilities for Audio Files also spurred <a href="https://www.advocate.com/health/transgender-health/nyu-langone-protest-trans-youth">multiple</a> 
-          <a href="https://www.advocate.com/health/transgender-health/nyu-langone-protest-photos">reporting</a> 
-          <a href="https://www.advocate.com/politics/states/newyork-presbyterian-trans-care-protest">opportunities</a> with <i>The Advocate</i>. I also contributed a social video for the story, <a href="https://www.instagram.com/p/De-OGXJRLsh/">which performed well</a>.
+        Tktk.
       </p>
 
+      <br>
       <p>
-        It would have been great to hear from trans youth directly for this piece, but we 
-        came across some real resistance from parents and advocates. It was a sobering 
-        reminder of the safety concerns transgender Americans and their loved ones are 
-        facing right now, and made me reflect on the relationship between the news media and 
-        queer youth, and the importance of serving marginalized communities like ours 
-        through thoughtful and compassionate reporting — even if that means brushing up 
-        against boundaries in the reporting process.
+        <b>Header.</b>
       </p>
-
-    </ArticleBody>
-
-    <div class="dropdown-image">
-      <Image
-        src="/photos/in-the-stu-2.jpeg"
-        alt="Me and Olivia."
-        credit="Jack Walker"
-        size="full"
-      />
+      
+      <br>
+      <p>
+        Tktk.
+      </p>
     </div>
-  </DetailDropdown>
-</section>
+  {/if}
 
-<section class="week-section">
-  <div class="show-heading">
-    <h3 class="section-header">Episode 3</h3>
-  </div>
-  <AudioPlayer
-    src="/audio/men-knit.m4a"
-    title="Men’s knitting circles stitch new expressions of masculinity"
-    imageSrc="/photos/men-knit 2.JPG"
-    imageAlt="Men gathered for a knitting group."
-    imageCredit="Jack Walker"
-  />
-  <DetailDropdown label="Role" heading="Producer and reporter">
-    <ArticleBody>
-      <VerticalVideoStack
-        src="/videos/knit.mp4"
-        poster="/videos/knit-poster.jpg"
-        title="Men knitting"
-        caption="Men knitting!"
-        credit="Jack Walker"
-      />
-      <p>
-        Show 3 was probably my favorite of the semester! It featured the best piece 
-        I worked on, and I also go to hold my favorite of all the roles I took on, 
-        producer.
-      </p>
+  {#if showPanel === 'credits'}
+    <div class="footer-panel" bind:this={creditsRef}>
+      <h3>Credits</h3>
 
       <p>
-        For this week, I turned in a non-narrated feature about men’s knitting groups, 
-        which have expanded in New York City and across the country over the years. 
-        The pice also got picked up by 
-        <a href="https://www.advocate.com/news/culture/mens-knitting-groups-nyc"><i>
-          The Advocate</i></a>, 
-          <a href="https://www.them.us/culture/mens-knitting-groups-nyc"><i>Them</i></a>, 
-          and the 
-          <a href="https://www.nycitynewsservice.com/2026/11/11/these-new-yorkers-worried-that-knitting-would-make-them-less-masculine-then-they-met-the-guys/">
-            <i>NYCity News Service</i></a>, which was exciting. I also contributed 
-            <a href="https://www.instagram.com/p/DffNzWORxa3/">a quick social media video</a> 
-            for the story.
+        <b>Header.</b>
       </p>
+      
+      <br>
+      <p>
+        Tktk.
+      </p>
+
+      <br>
+      <p>
+        <b>Header.</b>
+      </p>
+      
+      <br>
+      <p>
+        Tktk.
+      </p>
+    </div>
+  {/if}
+
+  {#if showPanel === 'author'}
+    <div class="footer-panel" bind:this={authorRef}>
+      <h3>About the author</h3>
 
       <p>
-        I thought this was an especially strong piece, because I had so many interviews to 
-        choose from that it gave the story a diversity of voices. That lended itself 
-        especially well to reporting on men’s knitting groups as a widening trend, and 
-        gave character to the types of people who frequent these group events. This was also 
-        the first time I experimented with music in an audio piece and stacking multiple 
-        voices into a single montage, which I think turned out well. I also 
-        thought the story did a good job diving into the emotional significance of the 
-        groups, especially for their LGBTQ+ members, despite the fun nature of the story.
+        <b>Header.</b>
       </p>
-
+      
       <p>
-        As producer, I helped coordinate the show in the week leading up to it and when we 
-        were recording in the studio. I worked with our sound engineers to coordinate the 
-        timing of segments, and maintained communication with the week’s talented hosts, 
-        Rebekah Hendricks and Jasmine Washington, to keep them informed on timing and what 
-        was happening behind the scenes. I really liked this role, so much so that I 
-        volunteered to take it on again in Week 6!
+        Tktk.
       </p>
-    </ArticleBody>
-  </DetailDropdown>
-</section>
 
-<section class="week-section">
-  <div class="show-heading">
-    <h3 class="section-header">Episode 4</h3>
-  </div>
-  <AudioPlayer
-    src="/audio/queer-wiki.m4a"
-    title="These Wikipedia editors are fighting to preserve LGBTQ+ history online"
-    imageSrc="/photos/baby-globe 2.jpg"
-    imageAlt="A baby beside a globe."
-    imageCredit="Jack Walker"
-  />
-  <DetailDropdown label="Role" heading="Reporter">
-    <ArticleBody>
+      <br>
       <p>
-        For Week 4, I turned a feature about a conference of LGBTQ+ Wikipedia 
-        editors and their allies in Montreal. A small group of editors took the 
-        train up from New York Penn Station, and I joined them. I am a hobbyist 
-        Wikipedia editor myself, so getting to attend the conference was really 
-        cool. Some of the photos I took of the event were featured on the Audio Files 
-        <a href="https://www.instagram.com/p/DgQCdX7I5DR/">Instagram page</a>.
+        <b>Header.</b>
       </p>
-
+      
       <p>
-        I think this piece could have benefited from a little more variety in 
-        its nat and ambi sounds. But I felt particularly proud of my tracking 
-        in this piece, and I think my voice for radio had improved a lot already 
-        by this point in the semester. This was another piece that got picked up 
-        by 
-        <a href="https://www.advocate.com/news/culture/lgbtq-wikipedia-editor-conference-montreal"><i>The Advocate</i></a>!
+        Tktk.
       </p>
-    </ArticleBody>
-  </DetailDropdown>
-</section>
-
-<section class="week-section">
-  <div class="show-heading">
-    <h3 class="section-header">Episode 5</h3>
-  </div>
-  <AudioPlayer
-    title="How this indie arcade bar in Brooklyn became a queer gaming hub"
-    src="/audio/queer arcades.wav"
-    imageSrc="/photos/girls-game 2.JPG"
-    imageAlt="Girls at a game."
-    imageCredit="Jack Walker"
-  />
-  <DetailDropdown label="Role" heading="Associate producer">
-    <ArticleBody>
-      <VerticalVideoStack
-        src="/videos/broker.mp4"
-        poster="/videos/broker-poster.jpg"
-        ratio="4 / 5"
-        title="A chat about broker fees"
-        caption="The broker fees two-way I produced!"
-        credit="Jack Walker"
-      />
-
-      <p>
-        I was an associate producer in Week 5, which meant pitching two-way 
-        segments, booking guests and coordinating timings with our hosts and 
-        producers. My two-ways focused on the proliferation of advertisements 
-        <a href="https://www.nycitynewsservice.com/2026/11/12/can-ai-advertising-help-save-small-businesses/">
-          generated with artificial intelligence</a> across New York City 
-          restaurants, stores and small businesses, as well as real estate brokers 
-          <a href="https://www.thecityreporter.nyc/2026/10/29/broker-fee-violations-apartment-hunt-tenants-fare-act/">
-            illegally collecting fees</a> from prospective tenants. I think that the 
-            two-ways, featuring guests Jannah Khalil and Keyian Vafai, respectively, 
-            turned out well. I also made a social media video of Vafai's interview with 
-            host A. Felix.
-      </p>
-
-      <p>
-        As a reporter, I turned in my final feature about an indie arcade bar in 
-        Brooklyn that has become a hotspot for LGBTQ+ gamers and game designers. 
-        The piece was held for Week 6 due to time constraints, but it was another 
-        piece I felt proud of. I was very, very experimental with the tone in the 
-        piece, as you’ll hear in its first five seconds, and think it helped 
-        capture the essence of this venue and the community that supports it. 
-        I also liked my tracking and mixing in this piece.
-      </p>
-
-      <p>
-        This piece got published in <i><a href="https://gaycitynews.com/indie-arcade-bar-brooklyn-queer-gaming-hub/">Gay City News</a></i>!
-      </p>
-    </ArticleBody>
-  </DetailDropdown>
-</section>
-
-<section class="week-section">
-  <div class="show-heading">
-    <h3 class="section-header">Episode 6</h3>
-  </div>
-    <AudioPlayer
-    title="Audio Files celebrates 15th anniversary"
-    src="/audio/15th-ann-VOX-POP-01.wav"
-    imageSrc="/photos/audio-files-bday.jpg"
-    imageAlt="Audio Files party."
-    imageCredit="Jack Walker"
-  />
-  <DetailDropdown label="Role" heading="Producer and reporter">
-    <ArticleBody>
-      <p>
-        I volunteered to serve as a producer one last time for Week 6, our team's boundaries 
-        episode. That meant piecing through segments held from earlier in the semester and 
-        submissions from first-semester students who provided pieces for consideration from 
-        their Fundamentals of Audio Journalism course. I corralled all of the final assignments
-        into a script for the last show, and then directed our hosts live in the studio.
-      </p>
-
-      <p>
-        As a final sidequest for myself, I turned a vox pop segment about Audio Files celebrating
-        its 15th birthday. I interviewed alums of the show and our supporters about their favorite
-        Audio Files memory. A quick piece but a fun one!
-      </p>
-    </ArticleBody>
-  </DetailDropdown>
-</section>
-
-<section class="summary-section">
-  <ArticleBody>
-    <h3 class="section-header">Au revior, Audio Files</h3>
-    <p>
-      It has been a privilege to strengthen my audio reporting and production
-      skills with the support of our dedicated professors, Richard Yeh and
-      Reynaldo Leaños Jr., and my
-      <a href="https://www.audiofilespodcast.com/2026-team/">
-        talented classmates and colleagues</a
-      >: A. Felix, Rebekah Hendricks, Charlotte Isidore, Amalia Nuñez-Pires,
-      Laura Pellicer, Marianna Schultz, Olivia Sippel, Jasmine Washington, and
-      Casey Wetherbee. Big thanks as well to our audio engineers, Chad Bernhard and 
-      Amber Goldman.
-    </p>
-
-    <p>
-      Taking this course has reaffirmed my interest in working in public media,
-      and allowed me to explore more deeply audio production skills that I had
-      only scratched the surface of in my early career. I'm excited to take all
-      that I have learned into my future work as a multimedia journalist, and
-      feel deep gratitude to both my university and the Audio Files team for
-      showing me the way.
-    </p>
-  </ArticleBody>
-</section>
-
-<div class="closing-image">
-  <Image
-    src="/photos/group-pic.jpg"
-    alt="The Audio Files class gathered together."
-    credit="Irene Adeline Milanez"
-    size="full"
-  />
+      <br>
+      
+      <br>
+      <figure class="author-panel-figure">
+        <img
+          src="/photos/jack-2.jpeg"
+          alt="Jack Walker"
+        />
+        <figcaption class="author-panel-credit">(Photo by Irene Adeline Milanez)</figcaption>
+      </figure>
+    </div>
+  {/if}
 </div>
 
-<WorkSamplesGrid sectionTitle="More from me" items={sampleCards} />
-
 <style lang="scss">
-  .week-section {
-    width: min(100% - (var(--spacing-md) * 2), var(--max-width-narrative));
-    margin: var(--spacing-xl) auto;
-    padding: var(--spacing-md);
-    border: var(--border-width-thin) solid var(--color-border);
+  @use '$lib/styles' as *;
+
+  :global(main) {
+    padding: calc(var(--spacing-xxl) + 30px) 0 calc(var(--spacing-xxxl) + 20px) 0;
+  }
+
+  .page-footer {
+    width: min(100% - (var(--spacing-md) * 2), 65ch);
+    margin: var(--spacing-xxl) auto 0;
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xxl);
+    border-top: var(--border-width-thin) solid var(--color-border);
+  }
+
+  .datawrapper-container {
+    width: calc(100% - 48px);
+    max-width: 65ch;
+    margin: var(--spacing-xs) auto;
+    padding: 0;
+  }
+
+  .datawrapper-figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  .article-byline {
+    font-family: Montserrat, sans-serif;
+    font-size: 17px;
+    color: #666;
+    margin: 0 0 var(--spacing-md) 0;
+    padding: 0;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .article-byline :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-byline :global(a:hover),
+  .article-byline :global(a:focus-visible) {
+    color: var(--color-accent);
+  }
+
+  .button-group {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .about-author-button {
+    font-family: var(--font-display);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: var(--border-width-thin) solid var(--color-accent);
+    background-color: transparent;
+    color: var(--color-accent);
+    cursor: pointer;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+  }
+
+  .about-author-button:hover,
+  .about-author-button:focus-visible {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .about-author-button:active {
+    transform: scale(0.98);
+  }
+
+  .footer-panel {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--color-white);
+    border: var(--border-width-thin) solid #661E22;
+    border-left: var(--border-width-accent) solid #661E22;
     border-radius: var(--border-radius-sm);
   }
 
-  .week-section :global(.detail-dropdown) {
-    margin-bottom: 0;
+  .footer-panel h3 {
+    font-family: var(--font-display);
+    font-size: var(--font-size-2xl);
+    margin: 0 0 var(--spacing-md) 0;
+    color: #000;
   }
 
-  .week-section :global(.detail-body) {
-    padding-bottom: 0;
-  }
-
-  .week-section :global(.article-body > :last-child) {
-    margin-bottom: 0;
-  }
-
-  .dropdown-image {
-    max-width: 30rem;
-    margin: 0 auto;
-    padding-top: var(--spacing-lg);
-  }
-
-  .dropdown-image :global(.image-figure) {
+  .footer-panel p {
     margin: 0;
+    color: #000;
+    line-height: var(--leading-relaxed);
   }
 
-  .summary-section {
-    width: min(100% - (var(--spacing-md) * 2), var(--max-width-narrative));
-    margin: var(--spacing-xl) auto;
+  .footer-panel :global(a),
+  .footer-panel :global(a:hover),
+  .footer-panel :global(a:focus-visible) {
+    color: #000;
   }
 
-  .week-section h3,
-  .summary-section h3 {
-    margin-bottom: var(--spacing-xs);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    font-size: var(--font-size-3xl);
-    font-weight: var(--font-weight-bold);
+  .author-panel-photo {
+    display: block;
+    width: min(100%, 240px);
+    height: auto;
+    border-radius: var(--border-radius-sm);
   }
 
-  .show-heading h3 {
-    margin-bottom: 0;
-    color: #000000;
+  .author-panel-figure {
+    margin: 0;
+    padding: 0;
   }
 
-  .closing-image {
-    width: min(100% - (var(--spacing-md) * 2), var(--max-width-narrative));
-    margin: var(--spacing-xl) auto;
+  .author-panel-credit {
+    margin-top: var(--spacing-xs);
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #000;
+    font-style: italic;
+    text-align: right;
   }
 
-  :global(.work-samples) {
-    margin-top: 4rem !important;
-    margin-bottom: 4rem !important;
+  /* Standardize link hover behavior across page */
+  :global(a) {
+    transition: all 0.2s ease;
   }
 
-  .week-section :global(.video-stack-rail[data-has-content='true']),
-  .summary-section :global(.video-stack-rail[data-has-content='true']) {
-    width: 100%;
+  :global(a:hover),
+  :global(a:focus-visible) {
+    color: var(--color-accent);
   }
 </style>

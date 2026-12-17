@@ -45,36 +45,12 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Playfair Display';
-  src: url('/fonts/playfair-display-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  src: url('/fonts/playfair-display-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  src: url('/fonts/playfair-display-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ===========================================
    CSS Custom Properties
    =========================================== */
 :root {
   /* Portfolio Colors */
-  --color-accent: #b1a4ad;
+  --color-accent: #631a1e;
   --color-dark: #1a1a1a;
   --color-text: #333333;
   --color-white: #ffffff;
@@ -89,10 +65,10 @@
   --color-cuny-blue-light: #cdc3cb;
 
   /* Typography */
-  --font-serif:
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+  --font-display:
     'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
     Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', Times, serif;
   --font-sans: Georgia, 'Times New Roman', Times, serif;
 
   /* Root Font Sizes */
