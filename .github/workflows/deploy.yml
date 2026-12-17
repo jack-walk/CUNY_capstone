@@ -98,9 +98,8 @@ jobs:
       - name: Download storybook artifact
         uses: actions/download-artifact@v5
         with:
-          name: storybook-build
+          pattern: storybook-build
           path: 'build/storybook'
-          if-no-files-found: ignore
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
