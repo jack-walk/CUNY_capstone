@@ -2,18 +2,22 @@
 @component
 QuoteBlockNoPhoto.stories.svelte — Storybook story for QuoteBlockNoPhoto
 -->
-<script>
-  import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
+<script module>
+  import { defineMeta } from '@storybook/addon-svelte-csf';
   import QuoteBlockNoPhoto from '$lib/components/Article/QuoteBlockNoPhoto.svelte';
+
+  const { Story } = defineMeta({
+    title: 'Article/QuoteBlockNoPhoto',
+    component: QuoteBlockNoPhoto,
+    render: template,
+  });
 </script>
 
-<Meta title="Article/QuoteBlockNoPhoto" component={QuoteBlockNoPhoto} />
-
-<Template let:args>
+{#snippet template(args)}
   <div style="max-width: 1000px; margin: 0 auto; padding: 20px;">
     <QuoteBlockNoPhoto {...args} />
   </div>
-</Template>
+{/snippet}
 
 <Story
   name="Default"

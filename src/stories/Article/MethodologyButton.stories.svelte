@@ -2,18 +2,22 @@
 @component
 MethodologyButton.stories.svelte — Storybook story for MethodologyButton
 -->
-<script>
-  import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
+<script module>
+  import { defineMeta } from '@storybook/addon-svelte-csf';
   import MethodologyButton from '$lib/components/Article/MethodologyButton.svelte';
+
+  const { Story } = defineMeta({
+    title: 'Article/MethodologyButton',
+    component: MethodologyButton,
+    render: template,
+  });
 </script>
 
-<Meta title="Article/MethodologyButton" component={MethodologyButton} />
-
-<Template let:args>
+{#snippet template(args)}
   <div style="padding: 20px;">
     <MethodologyButton {...args} />
   </div>
-</Template>
+{/snippet}
 
 <Story
   name="Default"

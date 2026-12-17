@@ -2,18 +2,22 @@
 @component
 FreeHeader.stories.svelte — Storybook story for FreeHeader
 -->
-<script>
-  import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
+<script module>
+  import { defineMeta } from '@storybook/addon-svelte-csf';
   import FreeHeader from '$lib/components/Article/FreeHeader.svelte';
+
+  const { Story } = defineMeta({
+    title: 'Article/FreeHeader',
+    component: FreeHeader,
+    render: template,
+  });
 </script>
 
-<Meta title="Article/FreeHeader" component={FreeHeader} />
-
-<Template let:args>
+{#snippet template(args)}
   <div style="max-width: 1000px; margin: 0 auto;">
     <FreeHeader {...args} />
   </div>
-</Template>
+{/snippet}
 
 <Story
   name="Default"

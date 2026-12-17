@@ -2,18 +2,22 @@
 @component
 CreditsButton.stories.svelte — Storybook story for CreditsButton
 -->
-<script>
-  import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
+<script module>
+  import { defineMeta } from '@storybook/addon-svelte-csf';
   import CreditsButton from '$lib/components/Article/CreditsButton.svelte';
+
+  const { Story } = defineMeta({
+    title: 'Article/CreditsButton',
+    component: CreditsButton,
+    render: template,
+  });
 </script>
 
-<Meta title="Article/CreditsButton" component={CreditsButton} />
-
-<Template let:args>
+{#snippet template(args)}
   <div style="padding: 20px;">
     <CreditsButton {...args} />
   </div>
-</Template>
+{/snippet}
 
 <Story
   name="Default"

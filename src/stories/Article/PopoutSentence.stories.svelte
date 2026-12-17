@@ -2,18 +2,22 @@
 @component
 PopoutSentence.stories.svelte — Storybook story for PopoutSentence
 -->
-<script>
-  import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
+<script module>
+  import { defineMeta } from '@storybook/addon-svelte-csf';
   import PopoutSentence from '$lib/components/Article/PopoutSentence.svelte';
+
+  const { Story } = defineMeta({
+    title: 'Article/PopoutSentence',
+    component: PopoutSentence,
+    render: template,
+  });
 </script>
 
-<Meta title="Article/PopoutSentence" component={PopoutSentence} />
-
-<Template let:args>
+{#snippet template(args)}
   <div style="max-width: 1000px; margin: 0 auto; padding: 20px;">
     <PopoutSentence {...args} />
   </div>
-</Template>
+{/snippet}
 
 <Story
   name="Default"
