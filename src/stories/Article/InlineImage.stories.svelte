@@ -2,18 +2,22 @@
 @component
 InlineImage.stories.svelte — Storybook story for InlineImage
 -->
-<script>
-  import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
+<script module>
+  import { defineMeta } from '@storybook/addon-svelte-csf';
   import InlineImage from '$lib/components/Article/InlineImage.svelte';
+
+  const { Story } = defineMeta({
+    title: 'Article/InlineImage',
+    component: InlineImage,
+    render: template,
+  });
 </script>
 
-<Meta title="Article/InlineImage" component={InlineImage} />
-
-<Template let:args>
+{#snippet template(args)}
   <div style="max-width: 1000px; margin: 0 auto; padding: 20px;">
     <InlineImage {...args} />
   </div>
-</Template>
+{/snippet}
 
 <Story
   name="With Caption and Credit"
