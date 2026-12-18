@@ -75,6 +75,7 @@ USAGE EXAMPLE:
   @use '../../styles' as *;
 
   .free-header {
+    margin-top: var(--spacing-xxl);
     margin-bottom: var(--spacing-xl);
   }
 
