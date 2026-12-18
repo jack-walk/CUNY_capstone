@@ -7,6 +7,18 @@
   import InlineImage from '$lib/components/Article/InlineImage.svelte';
   import MethodologyButton from '$lib/components/Article/MethodologyButton.svelte';
   import CreditsButton from '$lib/components/Article/CreditsButton.svelte';
+  import Scrollama from '$lib/components/Compositions/Scrollama.svelte';
+
+  // Scrollama stages: 1) stage1 image, 2) video, 3-6) stage11 hold
+  const scrollamaImages = [
+    { src: '/photos/scrollama/stage1.png', alt: 'Scrollama stage 1' },
+    { src: '/photos/scrollama/stage11.png', alt: 'Scrollama stage 11' },
+    { src: '/photos/scrollama/stage11.png', alt: 'Scrollama stage 11' },
+    { src: '/photos/scrollama/stage11.png', alt: 'Scrollama stage 11' },
+    { src: '/photos/scrollama/stage11.png', alt: 'Scrollama stage 11' },
+    { src: '/photos/scrollama/stage11.png', alt: 'Scrollama stage 11' },
+    { src: '/photos/scrollama/stage11.png', alt: 'Scrollama stage 11' },
+  ];
 
   let showPanel = $state(''); // 'methodology', 'credits', 'author', or ''
   let methodologyRef = $state(null);
@@ -87,12 +99,18 @@
   />
 </svelte:head>
 
+<Scrollama
+  images={scrollamaImages}
+  stepOneVideo="/photos/scrollama/screen-animation_draft.mp4"
+  videoStepIndex={1}
+/>
+
 <FreeHeader
   imageSrc="/photos/dickie-1.jpeg"
   imageAlt="On a city street, person waits in line at the ticket counter outside of a movie theater."
   imageCaption="Dickie Hearts waits in line at the IFC Center, a movie theater in the West Village."
   imageCredit="(Photo by Jack Walker)"
-  subtitle="The city’s three biggest theater chains showed only two-thirds of the captioned screenings legally required of them between Nov. 20 and Dec. 11."
+  subtitle="New York City's three biggest movie theater chains <strong>skipped one-third</strong> of the captioned screenings legally required of them between Nov. 20 and Dec. 17."
 />
 
 <ArticleBody>

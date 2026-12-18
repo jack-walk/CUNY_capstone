@@ -35,6 +35,14 @@ USAGE EXAMPLE:
 </script>
 
 <header class="free-header">
+  {#if subtitle}
+    <div class="free-header__content">
+      <div class="free-header__subtitle-section">
+        <p class="free-header__subtitle">{@html subtitle}</p>
+      </div>
+    </div>
+  {/if}
+
   <!-- Large hero image (wider than body) -->
   {#if resolvedImage}
     <figure class="free-header__figure">
@@ -54,20 +62,13 @@ USAGE EXAMPLE:
     </figure>
   {/if}
 
-  <!-- Content sections with body-width margins -->
-  <div class="free-header__content">
-    {#if subtitle}
-      <div class="free-header__subtitle-section">
-        <p class="free-header__subtitle">{subtitle}</p>
-      </div>
-    {/if}
-
-    {#if byline}
+  {#if byline}
+    <div class="free-header__content">
       <div class="free-header__byline-section">
         <p class="free-header__byline">{@html byline}</p>
       </div>
-    {/if}
-  </div>
+    </div>
+  {/if}
 </header>
 
 <style lang="scss">
@@ -117,7 +118,7 @@ USAGE EXAMPLE:
   }
 
   .free-header__subtitle-section {
-    margin: 2.5rem 0 0 0;
+    margin: 0 0 1.5rem 0;
     padding: 0;
   }
 
