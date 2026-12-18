@@ -77,9 +77,18 @@ No fixed overlay lock; section ends cleanly and article content appears next. --
     if (!video) return;
 
     video.currentTime = 0;
+    video.playbackRate = 1;
     video.play().catch(() => {
       // ignore autoplay promise errors
     });
+  }
+
+  function handleVideoTimeUpdate(event) {
+    const video = event.currentTarget;
+    if (!video?.duration || !Number.isFinite(video.duration)) return;
+
+    const progress = video.currentTime / video.duration;
+    video.playbackRate = progress >= 0.72 ? 1.65 : 1;
   }
 
   function pauseStageOneVideo() {
@@ -130,7 +139,7 @@ No fixed overlay lock; section ends cleanly and article content appears next. --
       scroller
         .setup({
           step: steps,
-          offset: 0.5,
+          offset: 0.35,
           progress: true,
         })
         .onStepEnter(handleStepEnter)
@@ -192,6 +201,7 @@ No fixed overlay lock; section ends cleanly and article content appears next. --
           class="scrolly-mobile__image scrolly-mobile__image--video"
           class:is-visible={activeStepIndex === videoStepIndex}
           src={resolveImageSrc(stepOneVideo)}
+          ontimeupdate={handleVideoTimeUpdate}
           muted
           playsinline
           preload="auto"
@@ -271,6 +281,7 @@ No fixed overlay lock; section ends cleanly and article content appears next. --
           class="scrolly__image scrolly__image--video"
           class:is-visible={activeStepIndex === videoStepIndex}
           src={resolveImageSrc(stepOneVideo)}
+          ontimeupdate={handleVideoTimeUpdate}
           muted
           playsinline
           preload="auto"
@@ -456,14 +467,15 @@ No fixed overlay lock; section ends cleanly and article content appears next. --
     width: min(88%, 960px);
     margin: 0;
     text-align: center;
-    color: #fff;
+    color: #000;
     font-family: Helvetica, Arial, sans-serif;
     font-style: italic;
+    font-weight: 700;
     font-size: clamp(1.15rem, 2.15vw, 1.8rem);
     line-height: 1.35;
     text-shadow:
-      0 2px 6px rgba(0, 0, 0, 0.9),
-      0 0 2px rgba(0, 0, 0, 0.95);
+      0 2px 6px rgba(255, 255, 255, 0.9),
+      0 0 2px rgba(255, 255, 255, 0.95);
     z-index: 4;
     pointer-events: none;
 
