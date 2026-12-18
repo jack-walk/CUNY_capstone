@@ -555,22 +555,25 @@
       <h3>Credits</h3>
 
       <p>
-        <b>Header.</b>
+        <b>Editorial support</b>
       </p>
       
       <br>
       <p>
-        Tktk.
+        I am immensely grateful to Jesús Chapa Malacara, a data coach at the Craig Newmark 
+        Graduate School of Journalism, for all of his support on this project. I would also 
+        like to thank Lylla Younes, my capstone advisor, for her support.
       </p>
 
       <br>
       <p>
-        <b>Header.</b>
+        <b>Media</b>
       </p>
       
       <br>
       <p>
-        Tktk.
+        All of the photographs, illustrations and data 
+        visualizations in this project are made by the author, Jack Walker.
       </p>
     </div>
   {/if}
@@ -580,20 +583,25 @@
       <h3>About the author</h3>
 
       <p>
-        <b>Header.</b>
+        <b>Jack Walker is a data journalist based in Brooklyn.</b>
       </p>
       
+      <br>
       <p>
-        Tktk.
+        He produced this story as a capstone project for his M.A. in journalism at 
+        the Craig Newmark Graduate School of Journalism at CUNY.
       </p>
 
       <br>
       <p>
-        <b>Header.</b>
+        Jack's work has been featured in outlets like Reuters, WNYC, The Advocate, 
+        Them, Pittsburgh's Public Source and West Virginia Public Broadcasting.
       </p>
-      
+
+      <br>
       <p>
-        Tktk.
+        Jack is originally from rural Maryland. Before moving to New York, he spent 
+        two years working as a daily news reporter in West Virginia.
       </p>
       <br>
       
